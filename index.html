@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebab Banana Boom - Usaha Mahasiswa Politeknik Negeri Lampung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#800020',
+                        'burgundy-light': '#a0002a',
+                        'burgundy-dark': '#600018',
+                        beige: '#f5f5dc',
+                        'beige-dark': '#e6e6c7'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #800020 0%, #a0002a 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(128, 0, 32, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Top Navigation Bar -->
+    <div class="gradient-bg text-white py-3">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+            
+                <div>
+                    <h1 class="text-xl font-bold">Kebab Banana Boom</h1>
+                    <p class="text-beige text-xs">Politeknik Negeri Lampung</p>
+                </div>
+            </div>
+            
+            <!-- Main Navigator -->
+            <div class="flex items-center space-x-2">
+                <button id="pesanBtn" onclick="showPesanPage()" class="bg-beige text-burgundy px-6 py-2 rounded-full font-semibold hover:bg-beige-dark transition-all shadow-lg">
+                     Pesan
+                </button>
+                <button id="adminBtn" onclick="showAdminLogin()" class="bg-transparent border-2 border-beige text-beige px-6 py-2 rounded-full font-semibold hover:bg-beige hover:text-burgundy transition-all">
+                     Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pesan Page (Default) -->
+    <div id="pesanPage" class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="gradient-bg text-white py-16">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <h2 class="text-5xl font-bold mb-4">Selamat Datang di Kebab Banana Boom</h2>
+                <p class="text-xl mb-8 text-beige max-w-3xl mx-auto">Inovasi kuliner dari mahasiswa Politeknik Negeri Lampung. Nikmati perpaduan unik pisang, coklat, dan keju dalam tortilla yang lezat!</p>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center text-burgundy mb-12">Menu Unggulan Kami</h2>
+        
+        <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8 mb-12">
+            <!-- Kebab Banana Boom -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100"> 
+                <div class="h-48 bg-gradient-to-br from-yellow-100 to-orange-200 flex items-center justify-center relative">
+                    <div class="absolute top-4 right-4 bg-burgundy text-white px-3 py-1 rounded-full text-sm font-semibold">
+                        Best Seller
+                    </div>
+                    <img src="Img/kebab.jpg" alt="Kebab Banana Boom" class="w-40 h-40 object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-burgundy mb-3">Kebab Banana Boom</h3>
+                    <p class="text-gray-600 mb-4">Tortilla lembut berisi pisang manis, keju mozzarella meleleh, dan coklat premium. Perpaduan sempurna rasa manis dan gurih.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-burgundy">Rp 7.000</span>
+                        <button onclick="addToCart('kebab', 7000)" class="bg-burgundy text-white px-4 py-2 rounded-lg hover:bg-burgundy-light transition-colors">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Es Kuwut -->
+            <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                <div class="h-48 bg-gradient-to-br from-blue-100 to-cyan-200 flex items-center justify-center relative">
+                    <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                        Segar
+                    </div>
+                    <img src="Img/kuwut.jpg" alt="Es Kuwut" class="w-40 h-40 object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-burgundy mb-3">Es Kuwut</h3>
+                    <p class="text-gray-600 mb-4">Minuman segar tradisional dengan sentuhan modern. Kelapa muda segar, es serut, sirup pilihan, dan topping buah tropis.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-burgundy">Rp 5.000</span>
+                        <button onclick="addToCart('eskuwut', 5000)" class="bg-burgundy text-white px-4 py-2 rounded-lg hover:bg-burgundy-light transition-colors">
+                            Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bundle Package -->
+            <div class="card-hover bg-gradient-to-br from-burgundy to-burgundy-light text-white rounded-2xl shadow-lg overflow-hidden relative">
+                <div class="absolute top-4 right-4 bg-yellow-400 text-burgundy px-3 py-1 rounded-full text-sm font-bold">
+                    HEMAT 17%
+                </div>
+                <div class="h-48 flex items-center justify-center">
+                    <!-- Dua gambar berdampingan -->
+                    <div class="flex items-center space-x-3">
+                        <img src="Img/kebab.jpg" alt="Kebab" class="w-20 h-20 object-contain rounded-xl bg-beige p-2">
+                        <span class="text-beige text-3xl font-bold">+</span>
+                        <img src="Img/kuwut.jpg" alt="Es Kuwut" class="w-20 h-20 object-contain rounded-xl bg-beige p-2">
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3">Paket Hemat Combo</h3>
+                    <p class="mb-4 text-beige">1 Kebab Banana Boom + 1 Es Kuwut. Paket lengkap untuk makan siang atau camilan sore yang memuaskan.</p>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-lg line-through opacity-75 block">Rp 12.000</span>
+                            <span class="text-3xl font-bold">Rp 10.000</span>
+                        </div>
+                        <button onclick="addToCart('bundle', 10000)" class="bg-beige text-burgundy px-4 py-2 rounded-lg hover:bg-beige-dark transition-colors font-semibold">
+                            Ambil Paket
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Order Form Section -->
+        <section class="py-16 bg-beige">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-burgundy mb-12">Form Pemesanan</h2>
+                
+                <div class="bg-white rounded-3xl shadow-2xl p-8">
+                    <form id="orderForm" onsubmit="submitOrder(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-burgundy font-semibold mb-2">Nama Lengkap</label>
+                                <input type="text" id="customerName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-burgundy">
+                            </div>
+                            <div>
+                                <label class="block text-burgundy font-semibold mb-2">Nomor WhatsApp</label>
+                                <input type="tel" id="customerPhone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-burgundy">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-burgundy font-semibold mb-2">Alamat Lengkap</label>
+                            <textarea id="customerAddress" required rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-burgundy"></textarea>
+                        </div>
+
+                        <div class="bg-beige rounded-xl p-6">
+                            <h3 class="text-xl font-bold text-burgundy mb-4">Keranjang Belanja</h3>
+                            <div id="cartItems" class="space-y-3 mb-4">
+                                <p class="text-gray-500 text-center py-8">Keranjang masih kosong. Silakan pilih produk di atas.</p>
+                            </div>
+                            <div class="border-t pt-4">
+                                <div class="flex justify-between items-center text-xl font-bold text-burgundy">
+                                    <span>Total:</span>
+                                    <span id="totalPrice">Rp 0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full gradient-bg text-white py-4 rounded-lg text-lg font-semibold hover:opacity-90 transition-opacity">
+                            Konfirmasi Pesanan via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+<footer class="bg-[#7a0019] text-white py-12">
+  <div class="container mx-auto px-6 grid md:grid-cols-3 gap-10">
+
+    <!-- Brand Info -->
+    <div>
+      <h3 class="text-2xl font-bold mb-4">BananaBoom!</h3>
+      <p class="text-gray-200 leading-relaxed">
+        Kebab Banana Boom dan Es Kuwut — kreasi mahasiswa Politeknik Negeri Lampung.
+        Cita rasa unik, bahan berkualitas, dan harga bersahabat untuk semua kalangan.
+      </p>
+    </div>
+
+    <!-- Kontak Kami -->
+    <div>
+      <h4 class="text-lg font-semibold mb-4">Kontak Kami</h4>
+      <ul class="space-y-3 text-gray-200">
+        <li>Cindy Naysilla</li>
+        <li>Vina Sahara</li>
+        <li>
+          <a href="https://wa.me/6288286291224?text=Halo%20BananaBoom!%20Saya%20ingin%20memesan"
+             target="_blank"
+             class="flex items-center space-x-2 hover:text-green-400 transition-colors">
+            <i class="fab fa-whatsapp text-green-400 text-xl"></i>
+            <span>Chat via WhatsApp</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/kebabbananaboom_/"
+             target="_blank"
+             class="flex items-center space-x-2 hover:text-pink-400 transition-colors">
+            <i class="fab fa-instagram text-pink-400 text-xl"></i>
+            <span>@kebabbananaboom_</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:bananaboom@gmail.com"
+             class="flex items-center space-x-2 hover:text-yellow-300 transition-colors">
+            <i class="fas fa-envelope text-yellow-300 text-xl"></i>
+            <span>bananaboom@gmail.com</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Jam Operasional -->
+    <div>
+      <h4 class="text-lg font-semibold mb-4">Jam Operasional</h4>
+      <ul class="space-y-2 text-gray-200">
+        <li>Senin – Jumat: 09.00 – 17.00</li>
+        <li>Sabtu: 10.00 – 15.00</li>
+        <li>Minggu: Tutup</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-10 border-t border-gray-600 pt-4 text-center text-gray-300 text-sm">
+    © 2025 <span class="font-semibold">BananaBoom!</span> | Dibuat oleh Mahasiswa Politeknik Negeri Lampung
+  </div>
+</footer>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold text-burgundy mb-6 text-center">Login Admin</h3>
+            <form onsubmit="adminLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-burgundy font-semibold mb-2">Username</label>
+                    <input type="text" id="adminUsername" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-burgundy" placeholder="Masukkan username">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-burgundy font-semibold mb-2">Password</label>
+                    <input type="password" id="adminPassword" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-burgundy" placeholder="Masukkan password">
+                </div>
+                <div class="flex space-x-4">
+                    <button type="button" onclick="hideAdminLogin()" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" class="flex-1 gradient-bg text-white py-3 rounded-lg hover:opacity-90 transition-opacity">
+                        Login
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="hidden min-h-screen bg-gray-50">
+        <!-- Admin Header -->
+        <div class="gradient-bg text-white p-6 shadow-xl">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div>
+                    <h2 class="text-3xl font-bold">Dashboard Admin</h2>
+                    <p class="text-beige">Kelola dan Pantau Penjualan Kebab Banana Boom</p>
+                </div>
+                <button onclick="logoutAdmin()" class="bg-beige text-burgundy px-6 py-2 rounded-lg hover:bg-beige-dark transition-colors">
+                    Logout
+                </button>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto p-6">
+            <!-- Statistics Cards -->
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="text-3xl mb-2">📊</div>
+                    <h3 class="text-lg font-semibold text-gray-600">Total Pesanan</h3>
+                    <p class="text-3xl font-bold text-burgundy" id="totalOrders">0</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="text-3xl mb-2">💰</div>
+                    <h3 class="text-lg font-semibold text-gray-600">Total Pendapatan</h3>
+                    <p class="text-3xl font-bold text-burgundy" id="totalRevenue">Rp 0</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    
+                    <h3 class="text-lg font-semibold text-gray-600">Kebab Terjual</h3>
+                    <p class="text-3xl font-bold text-burgundy" id="kebabSold">0</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    
+                    <h3 class="text-lg font-semibold text-gray-600">Es Kuwut Terjual</h3>
+                    <p class="text-3xl font-bold text-burgundy" id="eskuwutSold">0</p>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                <!-- Sales Chart -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-burgundy mb-4">📈 Grafik Penjualan Harian</h3>
+                    <canvas id="salesChart" width="400" height="300"></canvas>
+                </div>
+
+                <!-- Product Sales Chart -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-burgundy mb-4">🥧 Penjualan per Produk</h3>
+                    <canvas id="productChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+
+            <!-- Detailed Sales Report -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold text-burgundy mb-6">📋 Rincian Pembelanjaan</h3>
+                
+                <!-- Summary Cards -->
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-green-800">Penjualan Hari Ini</h4>
+                        <p class="text-2xl font-bold text-green-600" id="todaySales">Rp 0</p>
+                        <p class="text-sm text-green-600" id="todayOrders">0 pesanan</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-blue-800">Penjualan Minggu Ini</h4>
+                        <p class="text-2xl font-bold text-blue-600" id="weekSales">Rp 0</p>
+                        <p class="text-sm text-blue-600" id="weekOrders">0 pesanan</p>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-purple-800">Penjualan Bulan Ini</h4>
+                        <p class="text-2xl font-bold text-purple-600" id="monthSales">Rp 0</p>
+                        <p class="text-sm text-purple-600" id="monthOrders">0 pesanan</p>
+                    </div>
+                </div>
+
+                <!-- Product Performance -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-beige">
+                                <th class="text-left py-3 px-4 text-burgundy font-semibold">Produk</th>
+                                <th class="text-left py-3 px-4 text-burgundy font-semibold">Terjual</th>
+                                <th class="text-left py-3 px-4 text-burgundy font-semibold">Pendapatan</th>
+                                <th class="text-left py-3 px-4 text-burgundy font-semibold">Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productPerformance">
+                            <tr>
+                                <td colspan="4" class="text-center py-8 text-gray-500">Belum ada data penjualan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders List -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-burgundy mb-4">📝 Daftar Pesanan Terbaru</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-3 px-4 text-burgundy">Waktu</th>
+                                <th class="text-left py-3 px-4 text-burgundy">Nama</th>
+                                <th class="text-left py-3 px-4 text-burgundy">Produk</th>
+                                <th class="text-left py-3 px-4 text-burgundy">Total</th>
+                                <th class="text-left py-3 px-4 text-burgundy">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersList">
+                            <tr>
+                                <td colspan="5" class="text-center py-8 text-gray-500">Belum ada pesanan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let cart = [];
+        let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+        let currentPage = 'pesan';
+        
+        const products = {
+            kebab: { name: 'Kebab Banana Boom', price: 7000 },
+            eskuwut: { name: 'Es Kuwut', price: 5000 },
+            bundle: { name: 'Paket Hemat Combo', price: 10000 }
+        };
+
+        // Navigation functions
+        function showPesanPage() {
+            document.getElementById('pesanPage').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('pesanBtn').classList.remove('bg-transparent', 'border-2', 'border-beige', 'text-beige');
+            document.getElementById('pesanBtn').classList.add('bg-beige', 'text-burgundy');
+            document.getElementById('adminBtn').classList.add('bg-transparent', 'border-2', 'border-beige', 'text-beige');
+            document.getElementById('adminBtn').classList.remove('bg-beige', 'text-burgundy');
+            currentPage = 'pesan';
+        }
+
+        function showAdminPage() {
+            document.getElementById('pesanPage').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            document.getElementById('adminBtn').classList.remove('bg-transparent', 'border-2', 'border-beige', 'text-beige');
+            document.getElementById('adminBtn').classList.add('bg-beige', 'text-burgundy');
+            document.getElementById('pesanBtn').classList.add('bg-transparent', 'border-2', 'border-beige', 'text-beige');
+            document.getElementById('pesanBtn').classList.remove('bg-beige', 'text-burgundy');
+            currentPage = 'admin';
+            updateAdminStats();
+            updateOrdersList();
+            updateDetailedStats();
+            createCharts();
+        }
+
+        // Cart functionality
+        function addToCart(productId, price) {
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: products[productId].name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            updateCartDisplay();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const totalPrice = document.getElementById('totalPrice');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center py-8">Keranjang masih kosong. Silakan pilih produk di atas.</p>';
+                totalPrice.textContent = 'Rp 0';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                total += item.price * item.quantity;
+                return `
+                    <div class="flex justify-between items-center bg-white rounded-lg p-4 shadow-sm">
+                        <div>
+                            <h4 class="font-semibold text-burgundy">${item.name}</h4>
+                            <p class="text-gray-600">Rp ${item.price.toLocaleString('id-ID')}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="bg-burgundy text-white w-8 h-8 rounded-full hover:bg-burgundy-light transition-colors">-</button>
+                            <span class="font-semibold">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="bg-burgundy text-white w-8 h-8 rounded-full hover:bg-burgundy-light transition-colors">+</button>
+                            <button onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-700 ml-2">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            totalPrice.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Keranjang masih kosong! Silakan pilih produk terlebih dahulu.');
+                return;
+            }
+
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            
+            let total = 0;
+            const orderItems = cart.map(item => {
+                total += item.price * item.quantity;
+                return `${item.quantity}x ${item.name}`;
+            }).join(', ');
+
+            // Save order to localStorage
+            const order = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString('id-ID'),
+                date: new Date().toISOString().split('T')[0],
+                name: name,
+                phone: phone,
+                address: address,
+                items: [...cart],
+                total: total,
+                status: 'Pending'
+            };
+            
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            // Create WhatsApp message
+            const message = `Halo! Saya ingin memesan:
+
+📋 *Detail Pesanan:*
+${orderItems}
+
+💰 *Total: Rp ${total.toLocaleString('id-ID')}*
+
+👤 *Data Pemesan:*
+Nama: ${name}
+No. HP: ${phone}
+Alamat: ${address}
+
+Terima kasih!`;
+
+            const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            
+            // Reset form and cart
+            document.getElementById('orderForm').reset();
+            cart = [];
+            updateCartDisplay();
+            
+            alert('Pesanan berhasil dikirim! Anda akan diarahkan ke WhatsApp.');
+        }
+
+        // Admin functionality
+        function showAdminLogin() {
+            document.getElementById('adminModal').classList.remove('hidden');
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('adminModal').classList.add('hidden');
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function adminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                hideAdminLogin();
+                showAdminPage();
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+
+        function logoutAdmin() {
+            showPesanPage();
+        }
+
+        function updateAdminStats() {
+            const totalOrders = orders.length;
+            const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+            
+            let kebabCount = 0;
+            let eskuwutCount = 0;
+            
+            orders.forEach(order => {
+                order.items.forEach(item => {
+                    if (item.id === 'kebab') kebabCount += item.quantity;
+                    if (item.id === 'eskuwut') eskuwutCount += item.quantity;
+                    if (item.id === 'bundle') {
+                        kebabCount += item.quantity;
+                        eskuwutCount += item.quantity;
+                    }
+                });
+            });
+
+            document.getElementById('totalOrders').textContent = totalOrders;
+            document.getElementById('totalRevenue').textContent = `Rp ${totalRevenue.toLocaleString('id-ID')}`;
+            document.getElementById('kebabSold').textContent = kebabCount;
+            document.getElementById('eskuwutSold').textContent = eskuwutCount;
+        }
+
+        function updateDetailedStats() {
+            const today = new Date().toISOString().split('T')[0];
+            const thisWeek = new Date();
+            thisWeek.setDate(thisWeek.getDate() - 7);
+            const thisMonth = new Date();
+            thisMonth.setDate(1);
+
+            // Today's stats
+            const todayOrders = orders.filter(order => order.date === today);
+            const todaySales = todayOrders.reduce((sum, order) => sum + order.total, 0);
+            
+            // Week's stats
+            const weekOrders = orders.filter(order => new Date(order.date) >= thisWeek);
+            const weekSales = weekOrders.reduce((sum, order) => sum + order.total, 0);
+            
+            // Month's stats
+            const monthOrders = orders.filter(order => new Date(order.date) >= thisMonth);
+            const monthSales = monthOrders.reduce((sum, order) => sum + order.total, 0);
+
+            document.getElementById('todaySales').textContent = `Rp ${todaySales.toLocaleString('id-ID')}`;
+            document.getElementById('todayOrders').textContent = `${todayOrders.length} pesanan`;
+            document.getElementById('weekSales').textContent = `Rp ${weekSales.toLocaleString('id-ID')}`;
+            document.getElementById('weekOrders').textContent = `${weekOrders.length} pesanan`;
+            document.getElementById('monthSales').textContent = `Rp ${monthSales.toLocaleString('id-ID')}`;
+            document.getElementById('monthOrders').textContent = `${monthOrders.length} pesanan`;
+
+            // Product performance
+            const productStats = {
+                kebab: { sold: 0, revenue: 0 },
+                eskuwut: { sold: 0, revenue: 0 },
+                bundle: { sold: 0, revenue: 0 }
+            };
+
+            orders.forEach(order => {
+                order.items.forEach(item => {
+                    productStats[item.id].sold += item.quantity;
+                    productStats[item.id].revenue += item.price * item.quantity;
+                });
+            });
+
+            const totalRevenue = Object.values(productStats).reduce((sum, stat) => sum + stat.revenue, 0);
+            
+            const performanceTable = document.getElementById('productPerformance');
+            if (totalRevenue > 0) {
+                performanceTable.innerHTML = Object.entries(productStats).map(([id, stats]) => {
+                    const percentage = totalRevenue > 0 ? ((stats.revenue / totalRevenue) * 100).toFixed(1) : 0;
+                    return `
+                        <tr class="border-b border-gray-100">
+                            <td class="py-3 px-4 font-semibold">${products[id].name}</td>
+                            <td class="py-3 px-4">${stats.sold} unit</td>
+                            <td class="py-3 px-4">Rp ${stats.revenue.toLocaleString('id-ID')}</td>
+                            <td class="py-3 px-4">
+                                <div class="flex items-center">
+                                    <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                        <div class="bg-burgundy h-2 rounded-full" style="width: ${percentage}%"></div>
+                                    </div>
+                                    <span class="text-sm">${percentage}%</span>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function updateOrdersList() {
+            const ordersList = document.getElementById('ordersList');
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-500">Belum ada pesanan</td></tr>';
+                return;
+            }
+
+            ordersList.innerHTML = orders.slice(-10).reverse().map(order => `
+                <tr class="border-b border-gray-100">
+                    <td class="py-3 px-4">${order.timestamp}</td>
+                    <td class="py-3 px-4">${order.name}</td>
+                    <td class="py-3 px-4">${order.items.map(item => `${item.quantity}x ${item.name}`).join(', ')}</td>
+                    <td class="py-3 px-4">Rp ${order.total.toLocaleString('id-ID')}</td>
+                    <td class="py-3 px-4">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-sm">${order.status}</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function createCharts() {
+            createSalesChart();
+            createProductChart();
+        }
+
+        function createSalesChart() {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            
+            // Generate data for the last 7 days
+            const labels = [];
+            const salesData = [];
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+                labels.push(date.toLocaleDateString('id-ID', { weekday: 'short' }));
+                
+                // Get actual sales for this date
+                const daySales = orders
+                    .filter(order => order.date === dateStr)
+                    .reduce((sum, order) => sum + order.total, 0);
+                
+                salesData.push(daySales);
+            }
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Penjualan (Rp)',
+                        data: salesData,
+                        borderColor: '#800020',
+                        backgroundColor: 'rgba(128, 0, 32, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'Rp ' + value.toLocaleString('id-ID');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createProductChart() {
+            const ctx = document.getElementById('productChart').getContext('2d');
+            
+            const productStats = {
+                'Kebab Banana Boom': 0,
+                'Es Kuwut': 0,
+                'Paket Combo': 0
+            };
+
+            orders.forEach(order => {
+                order.items.forEach(item => {
+                    if (item.id === 'kebab') productStats['Kebab Banana Boom'] += item.quantity;
+                    if (item.id === 'eskuwut') productStats['Es Kuwut'] += item.quantity;
+                    if (item.id === 'bundle') productStats['Paket Combo'] += item.quantity;
+                });
+            });
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(productStats),
+                    datasets: [{
+                        data: Object.values(productStats),
+                        backgroundColor: [
+                            '#800020',
+                            '#a0002a',
+                            '#f5f5dc'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        updateCartDisplay();
+        showPesanPage();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986af8ccc1c3a439',t:'MTc1OTE0MzU3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
